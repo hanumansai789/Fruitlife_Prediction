@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0d6b45">
-  <title>FruitLife AI | Smart Freshness Analysis</title>
+  <title>FruitLife AI | Know Your Fruit</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="style-patch.css">
 </head>
@@ -13,23 +13,20 @@
     <header class="topbar">
       <a class="brand" href="#" aria-label="FruitLife AI home">
         <span class="brand-mark">🍃</span>
-        <span><strong>FruitLife <i>AI</i></strong><small>SMART FRESHNESS LAB</small></span>
+        <span><strong>FruitLife <i>AI</i></strong><small>FOR FARMERS</small></span>
       </a>
       <div class="topbar-right">
         <span class="system-status"><span class="pulse"></span> System ready</span>
-        <span class="top-chip">IMAGE-BASED ANALYSIS</span>
+        <span class="top-chip">PHOTO CHECK</span>
       </div>
     </header>
 
     <main class="page">
       <section class="hero">
         <div class="hero-copy">
-          <span class="eyebrow"><span class="eyebrow-line"></span> INTELLIGENT FRUIT QUALITY PLATFORM</span>
+          <span class="eyebrow"><span class="eyebrow-line"></span> EASY FRUIT CHECK</span>
           <h1>Freshness, <em>ShelfLife-Prediction.</em></h1>
           <p>Capture or upload fruit images. Let FruitLife AI identify the fruit, estimate its remaining shelf life and suggest better storage practices.</p>
-          <div class="hero-points">
-            <span>✓ Single fruit scan</span><span>✓ Batch analysis</span><span>✓ Camera capture</span><span>✓ Instant fruit ID</span>
-          </div>
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
@@ -40,26 +37,19 @@
       </section>
 
       <section class="workspace">
-        <aside class="step-rail">
-          <div class="rail-title">YOUR WORKSPACE</div>
-          <div class="rail-step active"><span>01</span><div><b>Choose mode</b><small>Single or batch</small></div></div>
-          <div class="rail-step"><span>02</span><div><b>Add images</b><small>Camera or gallery</small></div></div>
-          <div class="rail-step"><span>03</span><div><b>Analyze</b><small>Get AI results</small></div></div>
-          <div class="rail-note"><span>✦</span><p>For best results, use a clear image with good lighting and keep the fruit fully visible.</p></div>
-        </aside>
 
         <div class="main-panel">
           <div class="panel-heading">
-            <div><span class="eyebrow">ANALYSIS STUDIO</span><h2>Start a fruit scan</h2><p>Choose how you want to provide your fruit images.</p></div>
+            <div><span class="eyebrow">FRUIT CHECK</span><h2>Add your fruit photo</h2><p>Check one fruit or many together.</p></div>
             <div class="mode-switch" role="tablist" aria-label="Analysis mode">
-              <button class="mode-btn active" id="singleTab" role="tab" aria-selected="true">◉ <span>Single scan</span></button>
-              <button class="mode-btn" id="batchTab" role="tab" aria-selected="false">▦ <span>Batch scan</span></button>
+              <button class="mode-btn active" id="singleTab" role="tab" aria-selected="true">◉ <span>One fruit</span></button>
+              <button class="mode-btn" id="batchTab" role="tab" aria-selected="false">▦ <span>Many fruits</span></button>
             </div>
           </div>
 
           <div class="mode-banner">
             <div class="banner-icon" id="modeIcon">◉</div>
-            <div><strong id="uploadTitle">Single fruit analysis</strong><p id="uploadDescription">Add one fruit image using your camera or device.</p></div>
+            <div><strong id="uploadTitle">One fruit</strong><p id="uploadDescription">Add one photo using your camera or phone.</p></div>
             <span class="limit-tag" id="uploadLimit">1 IMAGE</span>
           </div>
 
@@ -110,7 +100,7 @@
           </div>
 
           <section class="queue-section">
-            <div class="queue-heading"><div><span class="eyebrow">IMAGE QUEUE</span><h3>Ready for analysis <span class="queue-count" id="queueCount">0</span></h3></div><button class="text-btn" id="clearBtn">Clear all ↗</button></div>
+            <div class="queue-heading"><div><span class="eyebrow">YOUR PHOTOS</span><h3>Ready to check <span class="queue-count" id="queueCount">0</span></h3></div><button class="text-btn" id="clearBtn">Clear all ↗</button></div>
             <div id="previewContainer" class="preview-grid">
               <div class="empty-queue"><span>▧</span><b>Your images will appear here</b><small>Capture a photo or upload an image to get started.</small></div>
             </div>
@@ -121,7 +111,7 @@
             <div class="action-note"><span>✦</span><span id="actionHint">Add an image to enable analysis.</span></div>
             <button id="analyzeBtn" class="btn btn-analyze" disabled>Analyze freshness <span>→</span></button>
           </div>
-          <div id="loading" class="loading hidden"><div class="loader"></div><div><b>Analyzing your fruit images</b><span>Sending images to the FruitLife AI server…</span></div></div>
+          <div id="loading" class="loading hidden"><div class="loader"></div><div><b>Checking your photos</b><span>Please wait…</span></div></div>
         </div>
       </section>
 

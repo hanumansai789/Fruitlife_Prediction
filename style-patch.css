@@ -57,3 +57,7 @@
 @media (max-width: 600px) {
   .choice-row { grid-template-columns: 1fr; }
 }
+/* Single-column layout and larger, easier-to-read text */
+.workspace { grid-template-columns: 1fr; }
+.hero-copy p, .panel-heading p, .mode-banner p, .source-head p, .drop-hint, .format-note { font-size: 1rem; }
+.choice-btn b, .mode-btn, .btn { font-size: 1.05rem; }

@@ -142,7 +142,7 @@ function setMode(mode) {
   el.batchTab.setAttribute("aria-selected", String(!single));
 
   el.modeIcon.textContent = single ? "◉" : "▦";
-  el.uploadTitle.textContent = single ? "Single fruit analysis" : "Batch fruit analysis";
+  el.uploadTitle.textContent = single ? "One fruit" : "Many fruits";
   el.uploadDescription.textContent = single
     ? "Add one fruit image using your camera or device."
     : `Add up to ${CONFIG.MAX_BATCH} fruit images using your camera or device.`;
