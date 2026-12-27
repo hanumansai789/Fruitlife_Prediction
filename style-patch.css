@@ -1,0 +1,59 @@
+/* =========================================================
+   FruitLife AI | style-patch.css
+   Additions for the unified input card + instant fruit ID.
+   (style.css is unchanged - this file only adds rules.)
+   ========================================================= */
+
+.unified-card { grid-column: 1 / -1; }
+.source-grid { grid-template-columns: 1fr; }
+.unified-card:hover { transform: none; }
+
+.drop-area {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  padding: 28px 20px;
+  background: radial-gradient(circle at 50% 0%, rgba(34, 181, 115, 0.12), transparent 70%), var(--green-50);
+  border: 2px dashed rgba(19, 138, 88, 0.45);
+  border-radius: var(--radius-md);
+  transition: all .3s ease;
+}
+.drop-area.dragover { border-color: var(--green-500); background: radial-gradient(circle at 50% 0%, rgba(34, 181, 115, 0.24), transparent 70%), var(--green-100); }
+.drop-hint { font-size: 0.78rem; color: var(--ink-soft); text-align: center; }
+
+.choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; max-width: 640px; }
+.choice-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 26px 16px; text-align: center;
+  border-radius: var(--radius-md); border: 1.5px solid transparent;
+  transition: transform .25s, box-shadow .25s;
+}
+.choice-btn b { font-size: 1.05rem; }
+.choice-btn small { font-size: 0.78rem; opacity: .8; }
+.choice-btn:hover { transform: translateY(-4px); }
+.choice-btn:focus-visible { outline: 3px solid rgba(34, 181, 115, 0.5); outline-offset: 2px; }
+.choice-ico {
+  display: grid; place-items: center; width: 54px; height: 54px; font-size: 1.6rem;
+  border-radius: 16px; background: rgba(255,255,255,.18);
+}
+.choice-camera { color: #fff; background: linear-gradient(135deg, #1d3328, #0f1f18); box-shadow: 0 12px 26px rgba(16, 38, 28, 0.3); }
+.choice-upload { color: #fff; background: linear-gradient(135deg, var(--green-500), var(--green-700)); box-shadow: 0 12px 26px rgba(13, 107, 69, 0.35); }
+
+.camera-panel { display: flex; flex-direction: column; gap: 12px; max-width: 640px; width: 100%; margin: 0 auto; }
+
+/* Instant fruit ID badge on queue previews */
+.id-badge {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  padding: 8px 12px 10px; font-size: .76rem; font-weight: 700; color: var(--green-800);
+}
+.id-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green-500); flex: none; }
+.id-badge.pending { color: var(--ink-soft); }
+.id-badge.pending .dot { background: var(--orange); animation: blink 1s infinite; }
+.id-badge.unsupported { color: #8a5200; }
+.id-badge.unsupported .dot { background: var(--orange-deep); }
+.id-badge.error { color: #a3242a; }
+.id-badge.error .dot { background: var(--red); }
+.id-badge em { font-style: normal; font-weight: 600; color: var(--ink-soft); }
+.id-badge .id-sub { flex-basis: 100%; font-weight: 500; font-size: .7rem; color: var(--ink-soft); }
+
+@media (max-width: 600px) {
+  .choice-row { grid-template-columns: 1fr; }
+}
