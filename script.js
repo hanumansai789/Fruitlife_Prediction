@@ -719,6 +719,7 @@ function normalizeResults(raw, items) {
       days: Number.isFinite(days) ? days : null,
       status: r.freshness_status ?? r.freshness ?? r.status ?? null,
       tips: Array.isArray(tips) ? tips : [],
+      supported: r.supported,
     };
   });
 }
@@ -735,7 +736,7 @@ function statusClass(status, days) {
   return "";
 }
 
-const isRejected = (r) => r.days === null && !r.status;
+const isRejected = (r) => r.supported === false || (r.supported === undefined && r.days === null && !r.status);
 
 function renderResults(allResults) {
   const rejected = allResults.filter(isRejected);
@@ -751,7 +752,7 @@ function renderResults(allResults) {
         <p>${escapeHTML(r.filename)}</p>
         <div style="padding:0 18px 16px;color:var(--ink-soft);font-size:.86rem">
           <span class="badge warning">Rejected</span>
-          <p style="margin:10px 0 0">This image was not accepted. Upload a clear photo of one fruit: Apple, Banana, Jujube, Orange or Pomegranate.</p>
+          <p style="margin:10px 0 0">This image was not accepted. Upload a clear photo of a fruit.</p>
         </div>
       </article>`).join("");
 
