@@ -1,5 +1,7 @@
 """FruitLife AI backend: fruit identification only (shelf life comes later)."""
 import os
+import time
+
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from google import genai
@@ -44,17 +46,25 @@ def predict(files: list[UploadFile] = File(..., alias="images")):
         data = item.file.read(MAX_BYTES + 1)
         if item.content_type not in ALLOWED_TYPES or len(data) > MAX_BYTES:
             raise HTTPException(400, f"{item.filename}: use JPG, PNG or WEBP up to 10 MB.")
-        try:
-            response = client.models.generate_content(
-                model=MODEL,
-                contents=[types.Part.from_bytes(data=data, mime_type=item.content_type), PROMPT],
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json", response_schema=Answer
-                ),
-            )
-            answer = response.parsed
-        except Exception as error:
-            print(f"Gemini error: {error}")
-            raise HTTPException(502, "Fruit identification failed. Check the server window.")
+        for attempt in range(3):
+            try:
+                response = client.models.generate_content(
+                    model=MODEL,
+                    contents=[types.Part.from_bytes(data=data, mime_type=item.content_type), PROMPT],
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json", response_schema=Answer
+                    ),
+                )
+                answer = response.parsed
+                break
+            except Exception as error:
+                # the Google library may use httpx or httpx2, so check by module name
+                dropped = isinstance(error, OSError) or type(error).__module__.startswith(("httpx", "httpcore"))
+                print(f"Gemini error (attempt {attempt + 1} of 3): {error}")
+                if not dropped:
+                    raise HTTPException(502, "Fruit identification failed. Check the server window.")
+                if attempt == 2:
+                    raise HTTPException(502, "Network problem. Check your internet and try again.")
+                time.sleep(2)
         results.append({"filename": item.filename, "fruit": answer.fruit, "supported": answer.is_fruit})
     return {"results": results}
