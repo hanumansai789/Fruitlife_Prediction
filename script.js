@@ -810,3 +810,22 @@ el.analyzeBtn.addEventListener("click", analyze);
 
 setMode("single");
 setCameraUI(false);
+/* Smooth scroll to the part of the page that a button opens */
+function scrollToPart(selector, block = "start") {
+  // wait a moment so a hidden panel is visible before scrolling
+  setTimeout(() => document.querySelector(selector)?.scrollIntoView({ behavior: "smooth", block }), 150);
+}
+el.singleTab.addEventListener("click", () => scrollToPart(".mode-banner"));
+el.batchTab.addEventListener("click", () => scrollToPart(".mode-banner"));
+el.startCameraBtn.addEventListener("click", () => scrollToPart("#cameraPanel"));
+el.fruitInput.addEventListener("change", () => scrollToPart(".queue-section", "center"));
+el.dropZone.addEventListener("drop", () => scrollToPart(".queue-section", "center"));
+el.analyzeBtn.addEventListener("click", () => scrollToPart("#loading:not(.hidden)", "center"));
+
+// The loading box disappears after results are drawn, so align the results again then
+new MutationObserver(() => {
+  const loading = document.getElementById("loading");
+  if (loading.classList.contains("hidden") && !el.resultsSection.classList.contains("hidden")) {
+    scrollToPart("#resultsSection");
+  }
+}).observe(document.getElementById("loading"), { attributes: true, attributeFilter: ["class"] });

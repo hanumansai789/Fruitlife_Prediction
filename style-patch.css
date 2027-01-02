@@ -61,3 +61,6 @@
 .workspace { grid-template-columns: 1fr; }
 .hero-copy p, .panel-heading p, .mode-banner p, .source-head p, .drop-hint, .format-note { font-size: 1rem; }
 .choice-btn b, .mode-btn, .btn { font-size: 1.05rem; }
+
+/* Keep scrolled-to sections clear of the top bar */
+.mode-banner, #cameraPanel, #resultsSection { scroll-margin-top: 96px; }
