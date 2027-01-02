@@ -1,6 +1,7 @@
-"""FruitLife AI backend: fruit identification only (shelf life comes later)."""
+"""FruitLife AI backend: fruit identification and visual freshness (shelf life comes later)."""
 import os
 import time
+from typing import Literal
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -15,13 +16,24 @@ ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
 PROMPT = (
     "Does this photo show a real fruit? Any kind of fruit counts. If yes, set is_fruit to true "
     "and give its common English name (the main fruit if there are several). "
-    "Otherwise set is_fruit to false and fruit to 'None'."
+    "Otherwise set is_fruit to false and fruit to 'None'. "
+    "Then judge the condition of that fruit from what is visible, allowing for its normal colour "
+    "and natural marks such as the stem end. Set freshness to one of: "
+    "Unripe (not yet ready to eat), "
+    "Fresh (firm, clean skin, no damage; use this when ripeness cannot be told from colour), "
+    "Ripe (fully coloured and ready to eat now), "
+    "Overripe (soft-looking, many brown spots or wrinkles, eat immediately), "
+    "Rotten (mould, decay or large dark soft patches), "
+    "Cannot judge (photo too unclear, or not a fruit). "
+    "Set reason to the visible signs behind your choice, in at most 15 words."
 )
 
 
 class Answer(BaseModel):
     is_fruit: bool
     fruit: str
+    freshness: Literal["Unripe", "Fresh", "Ripe", "Overripe", "Rotten", "Cannot judge"]
+    reason: str
 
 
 app = FastAPI(title="FruitLife AI")
@@ -66,5 +78,11 @@ def predict(files: list[UploadFile] = File(..., alias="images")):
                 if attempt == 2:
                     raise HTTPException(502, "Network problem. Check your internet and try again.")
                 time.sleep(2)
-        results.append({"filename": item.filename, "fruit": answer.fruit, "supported": answer.is_fruit})
+        results.append({
+            "filename": item.filename,
+            "fruit": answer.fruit,
+            "supported": answer.is_fruit,
+            "freshness_status": answer.freshness if answer.is_fruit else None,
+            "reason": answer.reason if answer.is_fruit else "",
+        })
     return {"results": results}

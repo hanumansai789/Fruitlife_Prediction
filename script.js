@@ -720,6 +720,7 @@ function normalizeResults(raw, items) {
       status: r.freshness_status ?? r.freshness ?? r.status ?? null,
       tips: Array.isArray(tips) ? tips : [],
       supported: r.supported,
+      reason: r.reason ?? "",
     };
   });
 }
@@ -730,7 +731,7 @@ function normalizeResults(raw, items) {
 function statusClass(status, days) {
   const s = String(status || "").toLowerCase();
   if (/(rotten|spoil|expired|bad|unsafe)/.test(s)) return "danger";
-  if (/(over|ripe|medium|moderate|warning|soon)/.test(s)) return "warning";
+  if (/(over|\bripe|medium|moderate|warning|soon|cannot)/.test(s)) return "warning";
   if (/(fresh|good|unripe|healthy)/.test(s)) return "";
   if (days !== null) return days <= 1 ? "danger" : days <= 3 ? "warning" : "";
   return "";
@@ -783,6 +784,7 @@ function renderResults(allResults) {
             ? `<strong style="font-size:1.05rem">${r.days} day${r.days === 1 ? "" : "s"} left</strong>`
             : `<span style="color:var(--ink-soft);font-size:.84rem">Shelf life not provided</span>`}
         </div>
+        ${r.reason ? `<p><b>Observed:</b> ${escapeHTML(r.reason)}</p>` : ""}
         ${r.days !== null ? `<progress max="100" value="${pct}"></progress>` : ""}
         ${tipsHTML}
       </article>`;
